@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:chatty_client_app/chatty_client_app.dart';
 
 void main() async {
@@ -7,21 +8,33 @@ void main() async {
   // Initialize the package (loads .env file if available)
   await ChattyClientApp.initialize();
 
-  // Option 1: Configure directly with static method
-  // baseUrl will be fetched from .env if not provided
-  await ChattyClientApp.configure(
-    integrationKey: '1234',
-    partnerCustomerId: '1ee',
-    // baseUrl is optional - will use .env BASE_URL if not specified
-  );
+  if (kIsWeb) {
+    // For web: Initialize from URL parameters
+    print('🌐 Running on Web - attempting to load from URL parameters...');
+    final initialized = await ChattyClientApp.initializeFromUrl();
+    final integrationKey = await ChattyClientApp.getIntegrationKey();
+    final customerId = await ChattyClientApp.getPartnerCustomerId();
+    print('🔑 Integration Key: $integrationKey');
+    print('👤 Customer ID: $customerId');
+    if (!initialized) {
+      print('⚠️  No URL parameters found. Using fallback configuration.');
+      await ChattyClientApp.configure(
+        integrationKey: integrationKey ?? '',
+        partnerCustomerId: customerId ?? '',
+      );
+    }
+  } else {
+    // For mobile/desktop: Use hardcoded configuration
+    print('📱 Running on Mobile/Desktop - using hardcoded configuration...');
+    await ChattyClientApp.configure(
+      integrationKey: '1234',
+      partnerCustomerId: '1ee',
+    );
+  }
 
-  // Debug: Print the configured baseUrl
+  // Debug: Print the configured values
   final baseUrl = await ChattyClientApp.getBaseUrl();
   print('🔧 Configured Base URL: $baseUrl');
-
-  // Option 2: For web, try to initialize from URL parameters
-  // This will also load baseUrl from .env if not in URL params
-  // await ChattyClientApp.initializeFromUrl();
 
   runApp(const MyApp());
 }
