@@ -96,13 +96,17 @@ class ApiService {
           _currentConversationId = chatResponse.conversationId;
         }
         
-        print('✅ Parsed ChatResponse successfully');
-        print('📝 Message: ${chatResponse.message}');
-        print('🛒 Has products: ${chatResponse.hasProducts}');
-        print('📦 Requested: ${chatResponse.requestedProducts?.length ?? 0}');
-        print('💡 Suggested: ${chatResponse.suggestedProducts?.length ?? 0}');
+        // Clean up duplicate lines in message
+        final cleanedMessage = _removeDuplicateLines(chatResponse.message);
+        final cleanedResponse = chatResponse.copyWith(message: cleanedMessage);
         
-        return chatResponse;
+        print('✅ Parsed ChatResponse successfully');
+        print('📝 Message: $cleanedMessage');
+        print('🛒 Has products: ${cleanedResponse.hasProducts}');
+        print('📦 Requested: ${cleanedResponse.requestedProducts?.length ?? 0}');
+        print('💡 Suggested: ${cleanedResponse.suggestedProducts?.length ?? 0}');
+        
+        return cleanedResponse;
       } else {
         throw Exception(
           'Failed to send message. Status: ${response.statusCode}, Body: ${response.data}',
@@ -164,5 +168,28 @@ class ApiService {
   /// Clear conversation context
   static void clearConversation() {
     _currentConversationId = null;
+  }
+
+  /// Remove duplicate consecutive lines from message
+  static String _removeDuplicateLines(String message) {
+    final lines = message.split('\n');
+    final uniqueLines = <String>[];
+    String? previousLine;
+
+    for (final line in lines) {
+      final trimmedLine = line.trim();
+      if (trimmedLine.isEmpty) {
+        uniqueLines.add(line);
+        previousLine = null;
+        continue;
+      }
+      
+      if (trimmedLine != previousLine) {
+        uniqueLines.add(line);
+        previousLine = trimmedLine;
+      }
+    }
+
+    return uniqueLines.join('\n');
   }
 }
