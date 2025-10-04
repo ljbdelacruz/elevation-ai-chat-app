@@ -47,6 +47,18 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
     });
   }
 
+  void _onRequestedProductRemoved(RequestedProduct product) {
+    setState(() {
+      _requestedProducts.removeWhere((p) => p.name == product.name);
+    });
+  }
+
+  void _onSuggestedProductRemoved(SuggestedProduct product) {
+    setState(() {
+      _suggestedProducts.removeWhere((p) => p.id == product.id);
+    });
+  }
+
   void _submitOrder() {
     // Combine both lists for submission
     final allProducts = <dynamic>[..._requestedProducts, ..._suggestedProducts];
@@ -91,46 +103,50 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
             ..._requestedProducts.map((product) => ProductCard(
               product: product,
               onQuantityChanged: _onRequestedProductQuantityChanged,
+              onRemove: _onRequestedProductRemoved,
             )),
             
             // Suggested Products
             ..._suggestedProducts.map((product) => SuggestedProductCard(
               product: product,
               onQuantityChanged: _onSuggestedProductQuantityChanged,
+              onRemove: _onSuggestedProductRemoved,
             )),
             
-            const SizedBox(height: 16),
-            
-            // Submit button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _submitOrder,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  elevation: 2,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.shopping_cart, size: 20),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Order $_totalItems ${_totalItems == 1 ? "Item" : "Items"}',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
+            if (_totalItems > 0) ...[
+              const SizedBox(height: 16),
+              
+              // Submit button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _submitOrder,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                  ],
+                    elevation: 2,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.shopping_cart, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Order $_totalItems ${_totalItems == 1 ? "Item" : "Items"}',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ],
       ),

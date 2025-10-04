@@ -5,11 +5,13 @@ import '../models/chat_response.dart';
 class ProductCard extends StatefulWidget {
   final RequestedProduct product;
   final Function(RequestedProduct) onQuantityChanged;
+  final Function(RequestedProduct)? onRemove;
 
   const ProductCard({
     Key? key,
     required this.product,
     required this.onQuantityChanged,
+    this.onRemove,
   }) : super(key: key);
 
   @override
@@ -64,6 +66,18 @@ class _ProductCardState extends State<ProductCard> {
       ),
       child: Row(
         children: [
+          // Remove button
+          if (widget.onRemove != null)
+            IconButton(
+              icon: Icon(Icons.close, size: 20, color: Colors.red[400]),
+              onPressed: () => widget.onRemove!(widget.product),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(
+                minWidth: 32,
+                minHeight: 32,
+              ),
+              tooltip: 'Remove item',
+            ),
           // Product icon
           Container(
             width: 50,
