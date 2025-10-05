@@ -27,8 +27,9 @@ void main() async {
     // For mobile/desktop: Use hardcoded configuration
     print('📱 Running on Mobile/Desktop - using hardcoded configuration...');
     await ChattyClientApp.configure(
-      integrationKey: '1234',
+      integrationKey: 'keyofNXHNWwuLQcIl6fNztqAiF0mHk11759577224743',
       partnerCustomerId: '1ee',
+      baseUrl: "http://192.168.100.83:3000"
     );
   }
 
@@ -62,7 +63,7 @@ class ChatScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const ChatWidget(
-      title: 'Chatty Support',
+      title: 'Elevate AI Support',
       primaryColor: Colors.blue,
       userMessageColor: Colors.blue,
       // maxWidth: 800, // Remove or set to null for full-width responsive design

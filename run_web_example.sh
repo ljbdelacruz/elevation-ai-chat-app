@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Chatty Client App - Web Example Runner
+# Elevate AI Client App - Web Example Runner
 # This script runs the web example in development mode
 
 set -e  # Exit on error
 
-echo "🚀 Starting Chatty Client App Web Example..."
+echo "🚀 Starting Elevate AI Client App Web Example..."
 echo ""
 
 # Setup Flutter/FVM paths (from user rules)

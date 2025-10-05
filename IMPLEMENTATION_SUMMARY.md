@@ -1,4 +1,4 @@
-# Chatty Client App - Implementation Summary
+# Elevate AI Client App - Implementation Summary
 
 ## ✅ Package Complete
 
@@ -7,9 +7,9 @@ A fully functional Flutter chat package with web-responsive UI and API integrati
 ## 📦 Package Structure
 
 ```
-chatty_client_app/
+elevate_ai_client_app/
 ├── lib/
-│   ├── chatty_client_app.dart          # Main entry point with static methods
+│   ├── elevate_ai_client_app.dart          # Main entry point with static methods
 │   └── src/
 │       ├── models/
 │       │   └── chat_message.dart       # Message data model

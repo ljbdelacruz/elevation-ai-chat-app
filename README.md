@@ -1,6 +1,6 @@
-# Chatty Client App
+# Elevate AI Client App
 
-A Flutter package for building responsive chat applications that integrate with the Chatty conversation API. This package works seamlessly on web, mobile, and desktop platforms.
+A Flutter package for building responsive chat applications that integrate with the Elevate AI conversation API. This package works seamlessly on web, mobile, and desktop platforms.
 
 ## Features
 
@@ -19,8 +19,8 @@ Add this package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  chatty_client_app:
-    path: ../chatty_client_app  # or use git/pub.dev when published
+  elevate_ai_client_app:
+    path: ../elevate_ai_client_app  # or use git/pub.dev when published
 ```
 
 Run:
