@@ -1,7 +1,8 @@
 name: chatty_client_app
-description: "A new Flutter package project."
-version: 0.0.1
-homepage:
+description: "A Flutter package for building responsive chat applications with AI conversation API integration."
+version: 0.0.2
+homepage: https://pub.dev/packages/chatty_client_app
+repository: https://github.com/ljbdelacruz/elevation-ai-chat-app
 
 environment:
   sdk: ^3.7.2
