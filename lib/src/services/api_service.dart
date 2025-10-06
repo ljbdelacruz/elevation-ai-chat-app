@@ -76,17 +76,10 @@ class ApiService {
 
     try {
       final dio = _getDio(finalBaseUrl);
-      
-      print('🚀 Sending request to: $finalBaseUrl/chatty/conversation');
-      print('📦 Request: ${request.toJson()}');
-      
       final response = await dio.post(
         '/chatty/conversation',
         data: request.toJson(),
       );
-
-      print('✅ Response status: ${response.statusCode}');
-      print('📥 Response data: ${response.data}');
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final chatResponse = ChatResponse.fromJson(response.data);
@@ -99,13 +92,6 @@ class ApiService {
         // Clean up duplicate lines in message
         final cleanedMessage = _removeDuplicateLines(chatResponse.message);
         final cleanedResponse = chatResponse.copyWith(message: cleanedMessage);
-        
-        print('✅ Parsed ChatResponse successfully');
-        print('📝 Message: $cleanedMessage');
-        print('🛒 Has products: ${cleanedResponse.hasProducts}');
-        print('📦 Requested: ${cleanedResponse.requestedProducts?.length ?? 0}');
-        print('💡 Suggested: ${cleanedResponse.suggestedProducts?.length ?? 0}');
-        
         return cleanedResponse;
       } else {
         throw Exception(
@@ -113,10 +99,6 @@ class ApiService {
         );
       }
     } on DioException catch (e) {
-      print('❌ DioException: ${e.type}');
-      print('❌ Error message: ${e.message}');
-      print('❌ Response: ${e.response?.data}');
-      
       if (e.type == DioExceptionType.connectionTimeout) {
         throw Exception('Connection timeout. Please check your network.');
       } else if (e.type == DioExceptionType.receiveTimeout) {
@@ -131,7 +113,6 @@ class ApiService {
         throw Exception('Network error: ${e.message}');
       }
     } catch (e) {
-      print('❌ Unexpected error: $e');
       throw Exception('Error sending message: $e');
     }
   }

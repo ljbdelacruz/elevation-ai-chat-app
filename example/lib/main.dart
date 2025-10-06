@@ -10,14 +10,10 @@ void main() async {
 
   if (kIsWeb) {
     // For web: Initialize from URL parameters
-    print('🌐 Running on Web - attempting to load from URL parameters...');
     final initialized = await ChattyClientApp.initializeFromUrl();
     final integrationKey = await ChattyClientApp.getIntegrationKey();
     final customerId = await ChattyClientApp.getPartnerCustomerId();
-    print('🔑 Integration Key: $integrationKey');
-    print('👤 Customer ID: $customerId');
     if (!initialized) {
-      print('⚠️  No URL parameters found. Using fallback configuration.');
       await ChattyClientApp.configure(
         integrationKey: integrationKey ?? '',
         partnerCustomerId: customerId ?? '',
@@ -25,17 +21,12 @@ void main() async {
     }
   } else {
     // For mobile/desktop: Use hardcoded configuration
-    print('📱 Running on Mobile/Desktop - using hardcoded configuration...');
     await ChattyClientApp.configure(
       integrationKey: '1ee',
       partnerCustomerId: '1ee',
       baseUrl: "http://192.168.100.83:3000"
     );
   }
-
-  // Debug: Print the configured values
-  final baseUrl = await ChattyClientApp.getBaseUrl();
-  print('🔧 Configured Base URL: $baseUrl');
 
   runApp(const MyApp());
 }
