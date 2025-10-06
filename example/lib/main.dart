@@ -27,7 +27,7 @@ void main() async {
     // For mobile/desktop: Use hardcoded configuration
     print('📱 Running on Mobile/Desktop - using hardcoded configuration...');
     await ChattyClientApp.configure(
-      integrationKey: 'keyofNXHNWwuLQcIl6fNztqAiF0mHk11759577224743',
+      integrationKey: '1ee',
       partnerCustomerId: '1ee',
       baseUrl: "http://192.168.100.83:3000"
     );
