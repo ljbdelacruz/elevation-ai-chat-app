@@ -11,7 +11,7 @@ import 'src/services/storage_service.dart';
 import 'src/utils/web_url_parser.dart' if (dart.library.io) 'src/utils/web_url_parser_stub.dart';
 
 /// Main entry point for the Chatty Client App package
-/// 
+///
 /// This class provides static methods to configure the chat app
 /// with integration key and partner customer ID
 class ChattyClientApp {
